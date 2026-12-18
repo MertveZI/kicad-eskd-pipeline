@@ -294,10 +294,11 @@ python3 eskd_bom.py проект.kicad_sch [-o имя]
 Генерирует символы ровно в том же стиле, что и ГОСТ-библиотеки: шрифт OpenGost Type B TT 3.5 italic,
 обводка 0.5, `pin_names (offset 0.5)`, выводы на сетке 2.5 мм, свойства Reference/Value/Footprint/ki_*.
 
-**GUI-плагин** (KiCad → Tools → GOST component wizard): диалог с полями имя/код формы/value/
-ki_fp_filters/выводы/путь библиотеки; создаёт `my_gost.kicad_sym` и сам прописывает его в
-глобальный `sym-lib-table`. Установка — как у остальных плагинов (§2): скопировать каталог
-`gost_wizard/` в plugins-каталог KiCad.
+**GUI-плагин** (KiCad → Tools → GOST component wizard): линейный многошаговый мастер
+как обычный визард (« Назад / Далее » / Готово / Отмена, «Шаг N из M»):
+1) Компонент — имя/код формы/Value; 2) Выводы; 3) Свойства — ki_fp_filters/путь библиотеки.
+Создаёт `my_gost.kicad_sym` и сам прописывает его в глобальный `sym-lib-table`.
+Установка — как у остальных плагинов (§2): скопировать каталог `gost_wizard/` в plugins-каталог KiCad.
 
 **CLI:**
 ```bash
