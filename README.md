@@ -40,9 +40,6 @@
 - [Freerouting 2.6](https://github.com/freerouting/freerouting/releases) — автоroute (нужна Java 21+)
 - [image2footprint](https://github.com/erichVK5/image2footprint) — image → footprint/artwork (аналог «image2pad»)
 
-### ЕСКД-документы
-- [wadi-li/eskd-csv-pdf](https://github.com/wadi-li/eskd-csv-pdf) — CSV/DipTrace → ПЭ3/СП по ЕСКД в PDF/XLSX (основная надпись 2.104-2023)
-
 ### MCP
 - [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) — 260 tools, stdio, KiCad 9/10
 - [Seeed-Studio/kicad-mcp-server](https://github.com/Seeed-Studio/kicad-mcp-server) — альтернатива (file-based)
