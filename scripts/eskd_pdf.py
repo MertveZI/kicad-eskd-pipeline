@@ -33,9 +33,23 @@ WKS_CANDIDATES = [
                  "..", "gost", "template", "Форма чертежа.kicad_wks"),
     os.path.expanduser("~/kicad-gost/gost/template/Форма чертежа.kicad_wks"),
 ]
-COLS = ["Зап", "Форма", "Наименование", "Обозначение", "КБДИ",
-        "Исполнение", "Примечание"]
-WEIGHTS = [8, 20, 45, 32, 45, 16, 19]
+# ГОСТ 2.701-2008, рисунок 4: графы и ширины (мм), сумма 185
+COLS = ["№", "Поз. обозначение", "Наименование", "Кол.", "Примечание"]
+WEIGHTS = [8, 20, 110, 10, 37]
+SRC_COLS = ["Зап", "Форма", "Наименование", "Обозначение", "КБДИ",
+            "Исполнение", "Примечание"]
+
+
+def std_row(r):
+    """Строка CSV-перечня -> графы таблицы по ГОСТ 2.701-2008."""
+    name = r.get("Наименование", "")
+    desig = r.get("Обозначение", "")
+    note = r.get("КБДИ", "")
+    if r.get("Исполнение"):
+        note = (note + " " + r["Исполнение"]).strip()
+    return [r.get("Зап", ""), r.get("Форма", ""),
+            (name + " " + desig).strip() if desig and desig != "—" else name,
+            "1", note or "—"]
 FONT_NAME = "gost"
 
 
@@ -230,10 +244,11 @@ def draw_table(page, rows, pw, x_start, y_start):
                    color=black, width=0.5)
     y += row_h
     for r in rows:
+        vals = std_row(r) if isinstance(r, dict) and "Зап" in r else r
         x = x_start
-        for col, w in zip(COLS, widths):
+        for val, w in zip(vals, widths):
             page.insert_text(pymupdf.Point(x + 1 * MM, y + 4.5 * MM),
-                             fit(r.get(col, "") or "—", w - 2),
+                             fit(val or "—", w - 2),
                              fontname=FONT_NAME, fontsize=3.0)
             x += w
         y += row_h
@@ -256,8 +271,7 @@ def main():
     pw_mm, ph_mm = PAPERS[a.paper]
     pw, ph = pw_mm * MM, ph_mm * MM
     font = find_font()
-    wks = find_wks(a.wks)
-    items = parse_wks(wks) if wks else []
+    items = parse_wks(a.wks) if a.wks else []
 
     doc = pymupdf.open()
     top = 10 * MM

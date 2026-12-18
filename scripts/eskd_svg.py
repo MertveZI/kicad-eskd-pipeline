@@ -14,8 +14,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from eskd_pdf import (COLS, WEIGHTS, PAPERS, MM, find_font, find_wks,
-                      parse_wks, load_rows, substitute)
+from eskd_pdf import (COLS, WEIGHTS, PAPERS, MM, find_wks,
+                      parse_wks, load_rows, substitute, std_row)
 
 FONT_FAMILY = "OpenGost Type B TT"
 FALLBACK_FAMILY = "DejaVu Sans"
@@ -41,7 +41,38 @@ def svg_page(items, rows, pw_mm, ph_mm, args, sheet, total):
                    f'font-family="{FONT_FAMILY}, {FALLBACK_FAMILY}" '
                    f'text-anchor="{anchor}" fill="black">{esc(s)}</text>')
 
-    # рамка из wks (с развёрткой repeat/incx/incy)
+    if not items:
+        # стандартный фрейм: поля 20/5/5/5, штамп 185x55 справа снизу
+        line(5, 5, pw_mm - 5, 5, 0.5)
+        line(5, ph_mm - 5, pw_mm - 5, ph_mm - 5, 0.5)
+        line(5, 5, 5, ph_mm - 5, 0.5)
+        line(pw_mm - 5, 5, pw_mm - 5, ph_mm - 5, 0.5)
+        line(20, 5, 20, ph_mm - 5, 0.5)
+        bx, by = pw_mm - 5 - 185, ph_mm - 5 - 55
+        line(bx, by, bx + 185, by, 0.5)
+        line(bx, by, bx, by + 55, 0.5)
+        line(bx + 185, by, bx + 185, by + 55, 0.5)
+        line(bx, by + 55, bx + 185, by + 55, 0.5)
+        for dy in (14, 28, 40, 47):
+            line(bx, by + dy, bx + 185, by + dy, 0.35)
+        for dx in (60, 120, 155):
+            line(bx + dx, by, bx + dx, by + 40, 0.35)
+        text(bx + 2, by + 10, "Организация", 2.2)
+        text(bx + 2, by + 13, args.org or "—", 3.0)
+        text(bx + 2, by + 24, "Обозначение", 2.2)
+        text(bx + 2, by + 27, args.desig or "—", 3.0)
+        text(bx + 62, by + 24, "Наименование", 2.2)
+        text(bx + 62, by + 27, args.title or "—", 3.0)
+        text(bx + 2, by + 38, "Формат", 2.2)
+        text(bx + 2, by + 41, args.paper, 3.0)
+        text(bx + 62, by + 38, "Масштаб", 2.2)
+        text(bx + 62, by + 41, "1:1", 3.0)
+        text(bx + 122, by + 38, "Лист", 2.2)
+        text(bx + 128, by + 41, str(sheet), 3.0)
+        text(bx + 142, by + 38, "Листов", 2.2)
+        text(bx + 148, by + 41, str(total), 3.0)
+        for i, nm in enumerate(["Разраб.", "Пров.", "Т.контр.", "Н.контр.", "Утв."]):
+            text(bx + 2 + i * 37, by + 44, nm, 2.2)
     expanded = []
     for it in items:
         opt = it[-1]
@@ -97,9 +128,10 @@ def svg_page(items, rows, pw_mm, ph_mm, args, sheet, total):
     line(x0, y0 + row_h, x0 + inner_w, y0 + row_h, 0.5)
     y = y0 + row_h
     for r in rows:
+        vals = std_row(r) if isinstance(r, dict) and "Зап" in r else r
         x = x0
-        for col, w in zip(COLS, widths):
-            text(x + 1, y + 4.5, r.get(col, "") or "—", 3.0)
+        for val, w in zip(vals, widths):
+            text(x + 1, y + 4.5, val or "—", 3.0)
             x += w
         y += row_h
     out.append("</svg>")
@@ -120,10 +152,7 @@ def main():
 
     rows = load_rows(a.csv)
     pw_mm, ph_mm = PAPERS[a.paper]
-    wks = find_wks(a.wks)
-    items = parse_wks(wks) if wks else []
-    if not items:
-        sys.exit("wks не найден — укажите --wks путь к .kicad_wks")
+    items = parse_wks(a.wks) if a.wks else []
 
     top, bottom = 10, ph_mm - 5 - 55 - 4
     per_page = max(1, int((bottom - top - 7) / 7))
