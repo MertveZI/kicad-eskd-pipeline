@@ -14,6 +14,7 @@
 | [INSTRUCTION.md](INSTRUCTION.md) | полная инструкция (Windows/Linux), чек-лист приёмки |
 | [scripts/eskd_bom.py](scripts/eskd_bom.py) | генератор Перечня элементов по ГОСТ 2.701 (CSV+XLSX) из `.kicad_sch` |
 | [scripts/check_dups.py](scripts/check_dups.py) | проверка ГОСТ-библиотек на дубли символов |
+| [scripts/bom_to_pdf.py](scripts/bom_to_pdf.py) | Перечень элементов CSV → PDF по ЕСКД (рамка 2.104, таблица 2.701, OpenGost) |
 | [gost/template/](gost/template/) | шаблон проекта `gost-eskd`: `.kicad_pro` + `.kicad_sch` + ГОСТ-рамка `Форма чертежа.kicad_wks` |
 | [gost/eskd-test/](gost/eskd-test/) | тестовая схема из ГОСТ-символов и пример сгенерированного перечня (CSV/XLSX) |
 | [dsh-kicad-mcp/](dsh-kicad-mcp/) | config-only бандл DSH для подключения KiCad MCP-сервера |
