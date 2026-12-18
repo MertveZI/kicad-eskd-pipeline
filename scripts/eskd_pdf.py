@@ -233,8 +233,8 @@ def draw_table(page, rows, pw, x_start, y_start):
         x = x_start
         for col, w in zip(COLS, widths):
             page.insert_text(pymupdf.Point(x + 1 * MM, y + 4.5 * MM),
-                             fit(r.get(col, ""), w - 2), fontname=FONT_NAME,
-                             fontsize=3.0)
+                             fit(r.get(col, "") or "—", w - 2),
+                             fontname=FONT_NAME, fontsize=3.0)
             x += w
         y += row_h
     return y

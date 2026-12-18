@@ -27,21 +27,35 @@ def name_for(ref: str, value: str) -> str:
         return NAMES[code]
     return value or code or "—"
 
-def read_bom(sch: str) -> list:
+def read_bom(sch: str, variant: str = "") -> list:
     kicad_cli = shutil.which("kicad-cli") or os.path.expanduser("~/.local/bin/kicad-cli")
     if not os.path.exists(kicad_cli):
         sys.exit("kicad-cli не найден — установите KiCad 10 или укажите путь")
     with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as f:
         tmp = f.name
     try:
-        r = subprocess.run([kicad_cli, "sch", "export", "bom", sch, "-o", tmp],
-                           capture_output=True, text=True)
+        cmd = [kicad_cli, "sch", "export", "bom", sch, "-o", tmp]
+        if variant:
+            cmd += ["--variant", variant]
+        r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode != 0:
             sys.exit(f"kicad-cli sch export bom: {r.stderr.strip()}")
         with open(tmp, encoding="utf-8") as fh:
             return list(csv.DictReader(fh))
     finally:
         os.unlink(tmp)
+
+
+def nat_key(s):
+    """Естественная сортировка: R2 < R10."""
+    return [int(t) if t.isdigit() else t.lower()
+            for t in re.split(r"(\d+)", s or "")]
+
+
+def code_of(ref):
+    """Буквенный код формы (ГОСТ 2.710): R, C, VD, ..."""
+    m = re.match(r"([A-Za-zА-Яа-я]+)", ref or "")
+    return (m.group(1) if m else "").upper()
 
 def group(rows: list) -> list:
     groups = {}
@@ -50,12 +64,15 @@ def group(rows: list) -> list:
         g = groups.setdefault(key, {"refs": [], "row": r})
         g["refs"].append(r.get("Refs", ""))
     out = []
-    for i, (key, g) in enumerate(sorted(groups.items()), 1):
+    ordered = sorted(groups.items(), key=lambda kv: (
+        code_of(kv[1]["refs"][0]),
+        nat_key(kv[1]["refs"][0]), kv[0][0]))
+    for i, (key, g) in enumerate(ordered, 1):
         row = g["row"]
         ref = g["refs"][0]
         out.append({
             "Зап": str(i),
-            "Форма": ", ".join(sorted(g["refs"], key=lambda s: (len(s), s))),
+            "Форма": ", ".join(sorted(g["refs"], key=nat_key)),
             "Наименование": name_for(ref, row.get("Value", "")),
             "Обозначение": row.get("Value", "") or "—",
             "КБДИ": row.get("Footprint", "") or "—",
@@ -98,8 +115,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("schematic")
     ap.add_argument("-o", "--output", help="базовое имя файла (без расширения)")
+    ap.add_argument("--variant", default="",
+                    help="исполнение KiCad (variant) для экспорта BOM")
     a = ap.parse_args()
-    rows = group(read_bom(a.schematic))
+    rows = group(read_bom(a.schematic, a.variant))
     base = a.output or os.path.splitext(a.schematic)[0] + "_перечень_элементов"
     write_csv(rows, base + ".csv")
     ok = write_xlsx(rows, base + ".xlsx")
