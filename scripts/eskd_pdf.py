@@ -33,24 +33,46 @@ WKS_CANDIDATES = [
                  "..", "gost", "template", "Форма чертежа.kicad_wks"),
     os.path.expanduser("~/kicad-gost/gost/template/Форма чертежа.kicad_wks"),
 ]
-# ГОСТ 2.701-2008, рисунок 4: графы и ширины (мм), сумма 185
-COLS = ["№", "Поз. обозначение", "Наименование", "Кол.", "Примечание"]
+# ГОСТ 2.701-2008: рис. 4 (графы/ширины мм) + рис. 5 (графa "Зона");
+# сумма 185, голова таблицы 15 мм
+COLS = ["Зона", "Поз. обозначение", "Наименование", "Кол.", "Примечание"]
 WEIGHTS = [8, 20, 110, 10, 37]
-SRC_COLS = ["Зап", "Форма", "Наименование", "Обозначение", "КБДИ",
-            "Исполнение", "Примечание"]
+HEADER_H = 15
+
+SECTIONS = {
+    "R": "Резисторы", "C": "Конденсаторы", "VD": "Диоды", "VS": "Тиристоры",
+    "VT": "Транзисторы", "DA": "Микросхемы", "DD": "Микросхемы",
+    "L": "Катушки индуктивности", "XS": "Разъёмы", "XP": "Разъёмы",
+    "GB": "Источники питания", "EL": "Лампы", "HL": "Лампы",
+    "FA": "Предохранители", "SA": "Переключатели", "SB": "Кнопки",
+    "M": "Двигатели", "P": "Приборы",
+}
 
 
-def std_row(r):
-    """Строка CSV-перечня -> графы таблицы по ГОСТ 2.701-2008."""
-    name = r.get("Наименование", "")
-    desig = r.get("Обозначение", "")
-    note = r.get("КБДИ", "")
-    if r.get("Исполнение"):
-        note = (note + " " + r["Исполнение"]).strip()
-    return [r.get("Зап", ""), r.get("Форма", ""),
-            (name + " " + desig).strip() if desig and desig != "—" else name,
-            "1", note or "—"]
-FONT_NAME = "gost"
+def std_rows(rows):
+    """CSV-строки -> строки таблицы ГОСТ 2.701-2008 (рис. 4/5): заголовки
+    разделов + строки; колонки: Зона | Поз.обозначение | Наименование |
+    Кол. | Примечание."""
+    out = []
+    prev = None
+    for r in rows:
+        ref = r.get("Форма", "")
+        m = re.match(r"([A-Za-zА-Яа-я]+)", ref or "")
+        code = m.group(1).upper() if m else ""
+        if code != prev:
+            out.append(("S", SECTIONS.get(code, "Прочие изделия")))
+            prev = code
+        name = r.get("Наименование", "")
+        desig = r.get("Обозначение", "")
+        note = r.get("КБДИ", "")
+        if r.get("Исполнение"):
+            note = (note + " " + r["Исполнение"]).strip()
+        m2 = re.search(r"Кол-во:\s*(\d+)", r.get("Примечание", "") or "")
+        qty = m2.group(1) if m2 else "1"
+        out.append(("R", ["", ref,
+                          (name + " " + desig).strip() if desig and desig != "—" else name,
+                          qty, note or "—"]))
+    return out
 
 
 def find_font():
@@ -230,28 +252,38 @@ def fit(text, width_mm, size=3.0):
 
 def draw_table(page, rows, pw, x_start, y_start):
     black = (0, 0, 0)
-    inner_w = pw - 5 * MM - x_start - 2 * MM
+    inner_w = 185
     widths = [w / sum(WEIGHTS) * inner_w for w in WEIGHTS]
-    row_h = 7 * MM
+    row_h = 7
     y = y_start
     x = x_start
     for name, w in zip(COLS, widths):
         page.insert_text(pymupdf.Point(x + 1 * MM, y + 4.5 * MM), name,
-                         fontname=FONT_NAME, fontsize=3.2)
+                         fontname=FONT_NAME, fontsize=3.0)
         x += w
-    page.draw_line(pymupdf.Point(x_start, y + row_h),
-                   pymupdf.Point(x_start + inner_w, y + row_h),
+    page.draw_line(pymupdf.Point(x_start, y + HEADER_H * MM),
+                   pymupdf.Point(x_start + inner_w, y + HEADER_H * MM),
                    color=black, width=0.5)
-    y += row_h
-    for r in rows:
-        vals = std_row(r) if isinstance(r, dict) and "Зап" in r else r
+    y += HEADER_H * MM
+    for kind, val in std_rows(rows):
         x = x_start
-        for val, w in zip(vals, widths):
-            page.insert_text(pymupdf.Point(x + 1 * MM, y + 4.5 * MM),
-                             fit(val or "—", w - 2),
+        if kind == "S":
+            tw = len(val) * 3.0 * 0.62
+            cx = x_start + widths[0] + widths[1] + (widths[2] - tw) / 2
+            page.insert_text(pymupdf.Point(cx, y + 4.5 * MM), val,
                              fontname=FONT_NAME, fontsize=3.0)
-            x += w
-        y += row_h
+            page.draw_line(pymupdf.Point(cx, y + 5.5 * MM),
+                           pymupdf.Point(cx + tw, y + 5.5 * MM),
+                           color=black, width=0.35)
+        else:
+            for v, w in zip(val, widths):
+                page.insert_text(pymupdf.Point(x + 1 * MM, y + 4.5 * MM),
+                                 v or "—", fontname=FONT_NAME, fontsize=3.0)
+                x += w
+        y += row_h * MM
+        page.draw_line(pymupdf.Point(x_start, y),
+                       pymupdf.Point(x_start + inner_w, y),
+                       color=black, width=0.35)
     return y
 
 

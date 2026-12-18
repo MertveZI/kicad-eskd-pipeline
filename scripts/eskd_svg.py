@@ -14,8 +14,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from eskd_pdf import (COLS, WEIGHTS, PAPERS, MM, find_wks,
-                      parse_wks, load_rows, substitute, std_row)
+from eskd_pdf import (COLS, WEIGHTS, PAPERS, MM, HEADER_H,
+                      find_wks, parse_wks, load_rows, substitute, std_rows)
 
 FONT_FAMILY = "OpenGost Type B TT"
 FALLBACK_FAMILY = "DejaVu Sans"
@@ -116,24 +116,29 @@ def svg_page(items, rows, pw_mm, ph_mm, args, sheet, total):
                 # значение в графе обозначения (в wks плейсхолдера нет)
                 text(x + 2, ph_mm - (y - 6), args.desig, 3.5)
 
-    # таблица
-    inner_w = pw_mm - 5 - 2 - 22  # левое поле 20 + поля
-    x0, y0 = 22, 10
+    # таблица по ГОСТ 2.701-2008 (рис. 4/5): 185 мм, голова 15 мм
+    x0, y0 = 20, 10
+    inner_w = 185
     widths = [w / sum(WEIGHTS) * inner_w for w in WEIGHTS]
-    row_h = 7
     x = x0
     for name, w in zip(COLS, widths):
-        text(x + 1, y0 + 4.5, name, 3.2)
+        text(x + 1, y0 + 4.5, name, 3.0)
         x += w
-    line(x0, y0 + row_h, x0 + inner_w, y0 + row_h, 0.5)
-    y = y0 + row_h
-    for r in rows:
-        vals = std_row(r) if isinstance(r, dict) and "Зап" in r else r
+    line(x0, y0 + HEADER_H, x0 + inner_w, y0 + HEADER_H, 0.5)
+    y = y0 + HEADER_H
+    for kind, val in std_rows(rows):
         x = x0
-        for val, w in zip(vals, widths):
-            text(x + 1, y + 4.5, val or "—", 3.0)
-            x += w
-        y += row_h
+        if kind == "S":
+            tw = len(val) * 3.0 * 0.62
+            cx = x0 + widths[0] + widths[1] + (widths[2] - tw) / 2
+            text(cx, y + 4.5, val, 3.0)
+            line(cx, y + 5.5, cx + tw, y + 5.5, 0.35)
+        else:
+            for v, w in zip(val, widths):
+                text(x + 1, y + 4.5, v or "—", 3.0)
+                x += w
+        y += 7
+        line(x0, y, x0 + inner_w, y, 0.35)
     out.append("</svg>")
     return "\n".join(out)
 
