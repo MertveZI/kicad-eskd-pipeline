@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "filename": "eskd-starter.kicad_pro",
+    "revision": 3,
+    "label": "",
+    "version": 1
+  },
+  "board_design_settings": {
+    "track_widths": [0.5, 1.0],
+    "via_dimensions": [0.8, 0.4],
+    "diff_pair_dimensions": []
+  },
+  "net_settings": {
+    "classes": [
+      { "name": "Default", "wire_width": 0.5, "bus_width": 1.0 }
+    ]
+  },
+  "schematic": {
+    "page_layout_descr_file": "Форма чертежа.kicad_wks",
+    "drawing": {}
+  },
+  "pcbnew": {
+    "page_layout_descr_file": "Форма чертежа.kicad_wks",
+    "page_layout_descr_path": ""
+  },
+  "sheets": [],
+  "text_variables": {},
+  "libraries": {
+    "pinned_symbol_libs": [],
+    "pinned_footprint_libs": []
+  }
+}
