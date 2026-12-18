@@ -295,6 +295,13 @@ python3 eskd_bom.py проект.kicad_sch [-o имя]
 не выпускается (обход — `--force`). Работает headless, рамка и основная надпись
 форма 1 по ГОСТ 2.106.
 
+SVG-first генерация (headless, CSV → SVG → PDF через cairosvg):
+`scripts/eskd_svg.py перечень.csv -o out.pdf [--svg out.svg] [--wks path]
+[--paper A4|A3] [--title/--org/--desig]`. SVG открывается в браузере и правится
+вручную; PDF печатается cairosvg'ом, шрифт OpenGost из системы. Рамка/основная
+надпись — mirror геометрии `.kicad_wks` с развёрткой repeat/incx и фильтрацией
+option page1only/notonpage1.
+
 Свой генератор PDF перечня (рамка из геометрии ГОСТ `.kicad_wks`, шрифт OpenGost,
 многостраничность с «(Продолжение)»): `scripts/eskd_pdf.py перечень.csv -o out.pdf
 [--wks path] [--paper A4|A3] [--title ...] [--org ...] [--desig ...]`.
