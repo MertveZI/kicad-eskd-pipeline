@@ -287,6 +287,18 @@ python3 eskd_bom.py проект.kicad_sch [-o имя]
 наименование выводится из буквенного кода формы (R→Резистор, C→Ёмкость, VD→Диод, VT→Транзистор, XS/XP→Разъём …),
 одинаковые компоненты склеиваются с количеством.
 
+Спецификация PDF/DOCX по ГОСТ 2.106 — [sfilippov-dev/eskd-spec-generator](https://github.com/sfilippov-dev/eskd-spec-generator)
+(pip install git+https://github.com/sfilippov-dev/eskd-spec-generator.git):
+конвертер `scripts/csv_to_eskd_yaml.py` (CSV перечня → YAML состава), затем
+`eskd check product.yaml` (нормоконтроль: ГОСТ 2.201, дубли, стандартные изделия)
+и `eskd build product.yaml --pdf spec.pdf --docx spec.docx`; при ошибках документ
+не выпускается (обход — `--force`). Работает headless, рамка и основная надпись
+форма 1 по ГОСТ 2.106.
+
+Свой генератор PDF перечня (рамка из геометрии ГОСТ `.kicad_wks`, шрифт OpenGost,
+многостраничность с «(Продолжение)»): `scripts/eskd_pdf.py перечень.csv -o out.pdf
+[--wks path] [--paper A4|A3] [--title ...] [--org ...] [--desig ...]`.
+
 Пример выхода (тестовая схема `gost/eskd-test/`):
 
 | Зап | Форма | Наименование | Обозначение | Примечание |

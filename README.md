@@ -42,6 +42,9 @@
 
 ### ЕСКД-документы
 
+### ЕСКД-документы
+- [sfilippov-dev/eskd-spec-generator](https://github.com/sfilippov-dev/eskd-spec-generator) — спецификация ГОСТ 2.106: YAML → PDF/DOCX с рамкой и нормоконтролем
+
 ### MCP
 - [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) — 260 tools, stdio, KiCad 9/10
 - [Seeed-Studio/kicad-mcp-server](https://github.com/Seeed-Studio/kicad-mcp-server) — альтернатива (file-based)
