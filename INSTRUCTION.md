@@ -306,6 +306,8 @@ python3 eskd_bom.py проект.kicad_sch [-o имя]
 **GUI-плагин** (KiCad → Tools → GOST component wizard): линейный многошаговый мастер
 как обычный визард (« Назад / Далее » / Готово / Отмена, «Шаг N из M»):
 1) Компонент — имя/код формы/Value; 2) Выводы; 3) Свойства — ki_fp_filters/путь библиотеки.
+Стиль (GOST/generic) и язык (ru/en) — в мастере, сохраняются в `defaults.json`;
+CLI: `gen.py --style gost|generic`. Локализация — gettext (`locale/ru`, `locale/en`).
 Создаёт `my_gost.kicad_sym` и сам прописывает его в глобальный `sym-lib-table`.
 Установка — как у остальных плагинов (§2): скопировать каталог `gost_wizard/` в plugins-каталог KiCad.
 
