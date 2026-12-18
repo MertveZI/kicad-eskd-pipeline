@@ -14,6 +14,7 @@ import argparse
 import csv
 import os
 import re
+import sys
 
 try:
     import pymupdf
@@ -55,8 +56,14 @@ def find_wks(user_path=None):
 
 
 def load_rows(path):
-    with open(path, encoding="utf-8-sig") as fh:
-        return list(csv.DictReader(fh, delimiter=";"))
+    try:
+        with open(path, encoding="utf-8-sig") as fh:
+            first = fh.readline()
+            delim = ";" if ";" in first else ","
+            fh.seek(0)
+            return list(csv.DictReader(fh, delimiter=delim))
+    except OSError as exc:
+        sys.exit(f"не могу прочитать CSV: {exc}")
 
 
 def parse_wks(path):

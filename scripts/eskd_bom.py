@@ -29,6 +29,8 @@ def name_for(ref: str, value: str) -> str:
 
 def read_bom(sch: str) -> list:
     kicad_cli = shutil.which("kicad-cli") or os.path.expanduser("~/.local/bin/kicad-cli")
+    if not os.path.exists(kicad_cli):
+        sys.exit("kicad-cli не найден — установите KiCad 10 или укажите путь")
     with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as f:
         tmp = f.name
     try:

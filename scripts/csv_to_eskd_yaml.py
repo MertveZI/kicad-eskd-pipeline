@@ -18,6 +18,16 @@ import csv
 import re
 
 
+
+def yq(v):
+    """Цитируем YAML-скаляр, если в нём спецсимволы (: # { } [ ] , и т.п.)."""
+    if v is None:
+        return '""'
+    s = str(v)
+    if s == "" or any(ch in s for ch in ':#{}[],&*!|>%@`"') or s != s.strip():
+        return '"' + s.replace(chr(92), chr(92) * 2).replace('"', chr(92) + '"') + '"'
+    return s
+
 def parse_qty(note):
     m = re.search(r"Кол-во:\s*(\d+)", note or "")
     return int(m.group(1)) if m else 1
@@ -39,16 +49,16 @@ def main():
     with open(a.csv, encoding="utf-8-sig") as fh:
         rows = list(csv.DictReader(fh, delimiter=";"))
 
-    lines = ["designation: " + (a.designation or '""'),
-             "name: " + a.name]
+    lines = ["designation: " + yq(a.designation),
+             "name: " + yq(a.name)]
     if a.org:
-        lines.append("organisation: " + a.org)
+        lines.append("organisation: " + yq(a.org))
     if a.dev:
-        lines.append("developer: " + a.dev)
+        lines.append("developer: " + yq(a.dev))
     if a.checker:
-        lines.append("checker: " + a.checker)
+        lines.append("checker: " + yq(a.checker))
     if a.approver:
-        lines.append("approver: " + a.approver)
+        lines.append("approver: " + yq(a.approver))
     lines.append("")
     lines.append("items:")
     for r in rows:
@@ -56,9 +66,9 @@ def main():
         name = (r.get("Наименование") or "").strip()
         qty = parse_qty(r.get("Примечание"))
         note = (r.get("КБДИ") or "").strip()
-        item = f"  - {{section: {a.section}, designation: {desig}, name: {name}, quantity: {qty}"
+        item = f"  - {{section: {yq(a.section)}, designation: {yq(desig)}, name: {yq(name)}, quantity: {qty}"
         if note:
-            item += f", note: {note}"
+            item += f", note: {yq(note)}"
         item += "}"
         lines.append(item)
     with open(a.output, "w", encoding="utf-8") as fh:
