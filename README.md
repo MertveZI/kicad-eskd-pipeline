@@ -41,7 +41,6 @@
 - [image2footprint](https://github.com/erichVK5/image2footprint) — image → footprint/artwork (аналог «image2pad»)
 
 ### ЕСКД-документы
-- [sfilippov-dev/eskd-spec-generator](https://github.com/sfilippov-dev/eskd-spec-generator) — спецификация ГОСТ 2.106: YAML → PDF/DOCX с рамкой и нормоконтролем
 
 ### MCP
 - [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) — 260 tools, stdio, KiCad 9/10
