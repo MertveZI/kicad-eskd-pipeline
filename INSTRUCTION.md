@@ -287,7 +287,29 @@ python3 eskd_bom.py проект.kicad_sch [-o имя]
 
 ---
 
-## 7. MCP-сервер для KiCad (опционально, для AI-клиентов)
+## 7. Мастер компонента в стиле ГОСТ
+
+Генерирует символы ровно в том же стиле, что и ГОСТ-библиотеки: шрифт OpenGost Type B TT 3.5 italic,
+обводка 0.5, `pin_names (offset 0.5)`, выводы на сетке 2.5 мм, свойства Reference/Value/Footprint/ki_*.
+
+**GUI-плагин** (KiCad → Tools → GOST component wizard): диалог с полями имя/код формы/value/
+ki_fp_filters/выводы/путь библиотеки; создаёт `my_gost.kicad_sym` и сам прописывает его в
+глобальный `sym-lib-table`. Установка — как у остальных плагинов (§2): скопировать каталог
+`gost_wizard/` в plugins-каталог KiCad.
+
+**CLI:**
+```bash
+python3 gost_wizard/gen.py --name "R my resistor" --ref R --value "1к" \
+    --pins 1,A 2,K --fp "Resistor_SMD:*" -o ~/kicad-gost/my_gost.kicad_sym
+# повторный запуск с другим --name дополняет ту же библиотеку
+```
+
+Сгенерированный символ парится тем же парсером, что и библиотеки JarFox (проверено sexpdata'ом);
+библиотека валидна для KiCad 10.
+
+---
+
+## 8. MCP-сервер для KiCad (опционально, для AI-клиентов)
 
 ### 7.1 Установка сервера
 
@@ -361,7 +383,7 @@ KICAD_PYTHON=<тот же путь> node dist/index.js
 
 ---
 
-## 8. Критерии приёмки
+## 9. Критерии приёмки
 
 - [ ] `kicad-cli --version` → 10.x; в сетке приложений KiCad с валидной иконкой
 - [ ] Плагины видны в Tools (InteractiveHtmlBom генерирует HTML из тестового проекта)
