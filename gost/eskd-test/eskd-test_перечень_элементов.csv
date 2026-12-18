@@ -1,5 +1,0 @@
-﻿Зап;Форма;Наименование;Обозначение;КБДИ;Исполнение;Примечание
-1;C1;Ёмкость (конденсатор);0.1uF;Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P5.00mm;;Кол-во: 1
-2;R5;Резистор;100k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;;Кол-во: 1
-3;R1, R2;Резистор;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;;Кол-во: 2
-4;VD1;Диод;1N4148;Diode_THT:D_DO-35_SOD27_P10.16mm_Horizontal;;Кол-во: 1
