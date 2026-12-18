@@ -252,9 +252,9 @@ def fit(text, width_mm, size=3.0):
 
 def draw_table(page, rows, pw, x_start, y_start):
     black = (0, 0, 0)
-    inner_w = 185
+    inner_w = 185 * MM
     widths = [w / sum(WEIGHTS) * inner_w for w in WEIGHTS]
-    row_h = 7
+    row_h = 7 * MM
     y = y_start
     x = x_start
     for name, w in zip(COLS, widths):
@@ -268,7 +268,7 @@ def draw_table(page, rows, pw, x_start, y_start):
     for kind, val in std_rows(rows):
         x = x_start
         if kind == "S":
-            tw = len(val) * 3.0 * 0.62
+            tw = len(val) * 3.0 * 0.62 * MM
             cx = x_start + widths[0] + widths[1] + (widths[2] - tw) / 2
             page.insert_text(pymupdf.Point(cx, y + 4.5 * MM), val,
                              fontname=FONT_NAME, fontsize=3.0)
@@ -280,10 +280,15 @@ def draw_table(page, rows, pw, x_start, y_start):
                 page.insert_text(pymupdf.Point(x + 1 * MM, y + 4.5 * MM),
                                  v or "—", fontname=FONT_NAME, fontsize=3.0)
                 x += w
-        y += row_h * MM
+        y += row_h
         page.draw_line(pymupdf.Point(x_start, y),
                        pymupdf.Point(x_start + inner_w, y),
                        color=black, width=0.35)
+    acc = x_start
+    for w in widths[:-1]:
+        acc += w
+        page.draw_line(pymupdf.Point(acc, y_start),
+                       pymupdf.Point(acc, y), color=black, width=0.35)
     return y
 
 

@@ -139,6 +139,10 @@ def svg_page(items, rows, pw_mm, ph_mm, args, sheet, total):
                 x += w
         y += 7
         line(x0, y, x0 + inner_w, y, 0.35)
+    acc = x0
+    for w in widths[:-1]:
+        acc += w
+        line(acc, y0 + HEADER_H, acc, y, 0.35)
     out.append("</svg>")
     return "\n".join(out)
 
