@@ -63,7 +63,7 @@ tar -xf kicad-10.0.9-x86_64.AppImage.tar && rm kicad-10.0.9-x86_64.AppImage.tar
 mkdir -p ~/.local/bin && for b in kicad kicad-cli eeschema pcbnew gerbview bitmap2component pcb_calculator; do ln -sf ~/Applications/AppDir/usr/bin/$b ~/.local/bin/$b; done
 ```
 
-Ярлык (Linux), чтобы не повторить старые грабли с пустой иконкой:
+Ярлык (Linux):
 ```bash
 cp ~/Applications/AppDir/usr/share/icons/hicolor/scalable/apps/kicad.svg ~/.local/share/icons/hicolor/scalable/apps/kicad10.svg
 cat > ~/.local/share/applications/kicad10.desktop <<'EOF'
