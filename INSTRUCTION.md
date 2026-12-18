@@ -287,12 +287,14 @@ python3 eskd_bom.py проект.kicad_sch [-o имя]
 наименование выводится из буквенного кода формы (R→Резистор, C→Ёмкость, VD→Диод, VT→Транзистор, XS/XP→Разъём …),
 одинаковые компоненты склеиваются с количеством.
 
-PDF по ЕСКД из того же CSV: `python3 scripts/bom_to_pdf.py перечень.csv -o out.pdf
-[--paper A4|A3] [--wks path] [--title ...] [--org ...] [--desig ...]` — рамка и
-основная надпись рисуются из геометрии ГОСТ `.kicad_wks` (rect/line/polyline/tbtext
-1-в-1, с repeat/incry и option page1only/notonpage1, подстановка ${TITLE}/${COMPANY}/
-${PAPER}/${##}/${#}/${COMMENTn}); без wks — резервная рамка 2.104. Таблица по ГОСТ
-2.701, шрифт OpenGost; многостраничность с «(Продолжение)» и нумерацией листов.
+PDF/XLSX в ЕСКД из того же CSV — готовый инструмент
+[wadi-li/eskd-csv-pdf](https://github.com/wadi-li/eskd-csv-pdf): автономный HTML
+(один файл, offline), перечня элементов ПЭ3 по ГОСТ 2.701-2008 и спецификации СП
+по ГОСТ Р 2.106-2019, основная надпись по ГОСТ Р 2.104-2023 (формы 2/2а), шрифт
+ГОСТ 2.304; вход — CSV (`;`, UTF-8/1251) или DipTrace `.dchxml`; выход PDF/XLSX/CSV.
+Онлайн: https://wadi-li.github.io/eskd-csv-pdf/ или скачать `eskd_csv_pdf.html`.
+Альтернатива для выпуска спецификации/перечня прямо из проекта KiCad:
+[vitalii-nechaev/DocGOST](https://github.com/vitalii-nechaev/DocGOST) (Windows).
 
 Пример выхода (тестовая схема `gost/eskd-test/`):
 

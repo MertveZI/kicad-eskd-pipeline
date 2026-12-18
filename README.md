@@ -14,7 +14,6 @@
 | [INSTRUCTION.md](INSTRUCTION.md) | полная инструкция (Windows/Linux), чек-лист приёмки |
 | [scripts/eskd_bom.py](scripts/eskd_bom.py) | генератор Перечня элементов по ГОСТ 2.701 (CSV+XLSX) из `.kicad_sch` |
 | [scripts/check_dups.py](scripts/check_dups.py) | проверка ГОСТ-библиотек на дубли символов |
-| [scripts/bom_to_pdf.py](scripts/bom_to_pdf.py) | Перечень элементов CSV → PDF по ЕСКД (рамка 2.104, таблица 2.701, OpenGost) |
 | [gost/template/](gost/template/) | шаблон проекта `gost-eskd`: `.kicad_pro` + `.kicad_sch` + ГОСТ-рамка `Форма чертежа.kicad_wks` |
 | [gost/eskd-test/](gost/eskd-test/) | тестовая схема из ГОСТ-символов и пример сгенерированного перечня (CSV/XLSX) |
 | [dsh-kicad-mcp/](dsh-kicad-mcp/) | config-only бандл DSH для подключения KiCad MCP-сервера |
@@ -40,6 +39,9 @@
 - [kicad-tools](https://pypi.org/project/kicad-tools/) — парсеры `.kicad_pcb`/`.kicad_sch`
 - [Freerouting 2.6](https://github.com/freerouting/freerouting/releases) — автоroute (нужна Java 21+)
 - [image2footprint](https://github.com/erichVK5/image2footprint) — image → footprint/artwork (аналог «image2pad»)
+
+### ЕСКД-документы
+- [wadi-li/eskd-csv-pdf](https://github.com/wadi-li/eskd-csv-pdf) — CSV/DipTrace → ПЭ3/СП по ЕСКД в PDF/XLSX (основная надпись 2.104-2023)
 
 ### MCP
 - [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) — 260 tools, stdio, KiCad 9/10
