@@ -303,6 +303,14 @@ python3 eskd_bom.py проект.kicad_sch [-o имя]
 20/5/5/5, штамп 185×55 справа снизу. Mirror `.kicad_wks` — только через
 `--wks` (legacy, поля JarFox отличаются от ГОСТ).
 
+Основной генератор ПЭ3 — через [kutelev/gost_forms](https://github.com/kutelev/gost_forms)
+(C++ listofelgen/formgen → SVG → cairosvg → наложение штампа pymupdf вместо pdftk):
+`scripts/eskd_gostforms.py перечень.csv -o out.pdf [--repo ...] [--title/--desig/
+--dev/--checker/--tcontr/--utv]`. Репозиторий клонируется рядом (`KiCad/gost_forms`),
+инструменты собираются cmake/g++ автоматически. Графы/рамка/штамп — форма проекта
+(ГОСТ 2.104/2.701). Особенности: data.kxg НЕ должен заканчиваться переводом строки
+(listofelgen иначе падает double-free); xelatex/inkscape не нужны (только для РЭ/tex).
+
 SVG-first генерация (headless, CSV → SVG → PDF через cairosvg):
 `scripts/eskd_svg.py перечень.csv -o out.pdf [--svg out.svg] [--wks path]
 [--paper A4|A3] [--title/--org/--desig]`. SVG открывается в браузере и правится
