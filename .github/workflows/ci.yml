@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pymupdf
+      - name: compile scripts
+        run: python -m py_compile scripts/*.py
+      - name: check_dups detects duplicate
+        run: |
+          mkdir -p /tmp/libs
+          printf '(kicad_symbol_lib (version 20220914)\n\t(symbol "R" (pin_names (offset 1.016))\n\t(property "Reference" "R"))\n\t(symbol "R" (pin_names (offset 1.016))\n\t(property "Reference" "R"))\n)\n' > /tmp/libs/dup.kicad_sym
+          python3 scripts/check_dups.py /tmp/libs | grep -q "R" && echo "dup detected"
