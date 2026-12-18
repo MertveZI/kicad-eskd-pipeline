@@ -291,7 +291,7 @@ python3 eskd_bom.py проект.kicad_sch [-o имя]
 (pip install git+https://github.com/sfilippov-dev/eskd-spec-generator.git):
 конвертер `scripts/csv_to_eskd_yaml.py` (CSV перечня → YAML состава), затем
 `eskd check product.yaml` (нормоконтроль: ГОСТ 2.201, дубли, стандартные изделия)
-и `eskd build product.yaml --pdf spec.pdf --docx spec.docx`; при ошибках документ
+и `eskd build product.yaml --pdf spec.pdf --docx spec.docx --font <OpenGost.ttf>` (шрифт ГОСТ 2.304-шрифт Б, иначе DejaVu/Arial); при ошибках документ
 не выпускается (обход — `--force`). Работает headless, рамка и основная надпись
 форма 1 по ГОСТ 2.106.
 
