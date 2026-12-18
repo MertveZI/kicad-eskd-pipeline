@@ -158,6 +158,11 @@ def _draw_item(page, item, ph_mm, args, sheet, total, dx, dy):
             px -= len(s) * size * MM * 0.30
         page.insert_text(pymupdf.Point(px, (ph_mm - (y + dy)) * MM), s,
                          fontname=FONT_NAME, fontsize=size)
+        if s in ("Обозначение", "N°докум.", "N° документ.") and args.desig:
+            # значение в графе обозначения (в wks плейсхолдера нет)
+            page.insert_text(pymupdf.Point((x + 2) * MM,
+                                           (ph_mm - (y + dy - 7)) * MM),
+                             args.desig, fontname=FONT_NAME, fontsize=5)
 
 
 def draw_fallback_frame(page, pw, ph, args, sheet, total):
