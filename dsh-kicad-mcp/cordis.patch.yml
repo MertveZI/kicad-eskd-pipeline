@@ -10,4 +10,4 @@
         cwd: /home/lut1k/Applications/KiCAD-MCP-Server
         env:
           KICAD_PYTHON: /home/lut1k/Applications/kicad-mcp-venv/bin/python
-        failOnStartupError: true
+        failOnStartupError: false
