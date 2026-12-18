@@ -289,6 +289,8 @@ python3 eskd_bom.py проект.kicad_sch [-o имя]
 
 ## 7. Мастер компонента в стиле ГОСТ
 
+Отдельный репозиторий плагина: https://github.com/MertveZI/kicad-gost-wizard
+
 Генерирует символы ровно в том же стиле, что и ГОСТ-библиотеки: шрифт OpenGost Type B TT 3.5 italic,
 обводка 0.5, `pin_names (offset 0.5)`, выводы на сетке 2.5 мм, свойства Reference/Value/Footprint/ki_*.
 
