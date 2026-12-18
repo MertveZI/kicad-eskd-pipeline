@@ -311,17 +311,6 @@ python3 eskd_bom.py проект.kicad_sch [-o имя]
 (ГОСТ 2.104/2.701). Особенности: data.kxg НЕ должен заканчиваться переводом строки
 (listofelgen иначе падает double-free); xelatex/inkscape не нужны (только для РЭ/tex).
 
-SVG-first генерация (headless, CSV → SVG → PDF через cairosvg):
-`scripts/eskd_svg.py перечень.csv -o out.pdf [--svg out.svg] [--wks path]
-[--paper A4|A3] [--title/--org/--desig]`. SVG открывается в браузере и правится
-вручную; PDF печатается cairosvg'ом, шрифт OpenGost из системы. Рамка/основная
-надпись — mirror геометрии `.kicad_wks` с развёрткой repeat/incx и фильтрацией
-option page1only/notonpage1.
-
-Свой генератор PDF перечня (рамка из геометрии ГОСТ `.kicad_wks`, шрифт OpenGost,
-многостраничность с «(Продолжение)»): `scripts/eskd_pdf.py перечень.csv -o out.pdf
-[--wks path] [--paper A4|A3] [--title ...] [--org ...] [--desig ...]`.
-
 Пример выхода (тестовая схема `gost/eskd-test/`):
 
 | Зап | Форма | Наименование | Обозначение | Примечание |
