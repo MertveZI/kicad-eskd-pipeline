@@ -225,6 +225,9 @@ Linux `~/.config/kicad/10.0/colors/`, Windows `%APPDATA%\kicad\10.0\colors\`.
 
 ### 4.4 ГОСТ-рамка (title block) и шаблон проекта
 
+В репо рамка НЕ вендорится: `.kicad_wks` клонируется из JarFox-technology/GOST-kicad
+(см. DEPENDENCIES.md); PE3-форму даёт kutelev/gost_forms (form.kxg).
+
 Файл рамки: `jarfox/template/Форма чертежа.kicad_wks`.
 
 - В существующем проекте: Edit → Setup Settings → Title Block → выбрать `.kicad_wks`; для платы Board Editor → Page Settings.
