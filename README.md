@@ -35,7 +35,6 @@ eskd check spec.yaml && eskd build spec.yaml --pdf spec.pdf --docx spec.docx
 python3 scripts/eskd_bom.py проект.kicad_sch -o перечнь
 
 # проверка ГОСТ-библиотек на дубли
-python3 scripts/check_dups.py gost/libraries gost/kicad-ru
 ```
 
 ## Структура
@@ -55,7 +54,6 @@ python3 scripts/check_dups.py gost/libraries gost/kicad-ru
 
 Python: `pymupdf`, `cairosvg`, `openpyxl`; сборка генераторов gost_forms: `cmake`, `g++`.
 Внешние репозитории: `kutelev/gost_forms`, `JarFox-technology/GOST-kicad`,
-`KiCad-RU/kicad-symbols-gost` (см. DEPENDENCIES.md).
 
 ## Лицензия
 

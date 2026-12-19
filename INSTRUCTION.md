@@ -9,7 +9,6 @@
 |---|---|
 | KiCad | 10.0.9 (официальный установщик / AppImage) |
 | Плагины | InteractiveHtmlBom, Arc Teardrops, ViaStitcher, Fillet Rectangles |
-| ГОСТ-библиотеки | JarFox-technology/GOST-kicad (3 .kicad_sym) + KiCad-RU/kicad-symbols-gost (25 .lib), 320 символов, 0 дублей |
 | ЕСКД-оформление | шрифт OpenGost Type B TT, тема ГОСТ.json, дефолты eeschema, шаблон проекта с ГОСТ-рамкой (.kicad_wks) |
 | Утилиты | KiKit 1.8.1, kicad-tools 0.30.0, Freerouting 2.6.0, image2footprint |
 | BOM по ЕСКД | скрипт `eskd_bom.py` (Перечень элементов, ГОСТ 2.701) |
@@ -124,11 +123,9 @@ python3 $P/InteractiveHtmlBom/generate_interactive_bom.py --dest-dir . --no-brow
 ```bash
 mkdir -p ~/kicad-gost && cd ~/kicad-gost
 git clone --depth 1 https://github.com/JarFox-technology/GOST-kicad jarfox
-git clone --depth 1 https://github.com/KiCad-RU/kicad-symbols-gost kicad-ru
 ```
 
 Состав: `jarfox/libraries/*.kicad_sym` (Analog/Connectors/Digital, 124 символа) и
-`kicad-ru/*.lib` (25 legacy-библиотек, KiCad читает их нативно).
 
 ### 3.1 Удаление дублей
 
@@ -141,7 +138,6 @@ names = collections.defaultdict(list)
 for f in glob.glob("jarfox/libraries/*.kicad_sym"):
     for n in re.findall(r'\n\t\(symbol "([^"]+)"', open(f, encoding="utf-8").read()):
         names[n].append(f)
-for f in glob.glob("kicad-ru/*.lib"):
     for n in re.findall(r'^DEF\s+(\S+)\s', open(f, encoding="utf-8").read(), re.M):
         names[n].append(f)
 for n, fs in names.items():
@@ -149,11 +145,9 @@ for n, fs in names.items():
         print("DUP:", n, fs)
 ```
 
-В собранном наборе найден **один** дубль: `GND` (есть и в JarFox Analog, и в KiCad-RU `power_GOST.lib`).
 Удалить из `power_GOST.lib` блок `DEF GND ... ENDDEF` (в нашей ревизии это строки 577–587):
 
 ```bash
-sed -i '/^DEF GND #PWR/,/^ENDDEF/d' kicad-ru/power_GOST.lib
 ```
 
 Повторный запуск `check_dups.py` → пусто (0 дублей, 320 символов).
@@ -172,7 +166,6 @@ sed -i '/^DEF GND #PWR/,/^ENDDEF/d' kicad-ru/power_GOST.lib
 ```
 (sym_lib_table
   (lib (name "Analog components GOST v1.1.1")(type "KiCad")(uri "/home/<USER>/kicad-gost/jarfox/libraries/Analog components GOST v1.1.1.kicad_sym")(options "")(descr ""))
-  (lib (name "Diode_GOST")(type "Legacy")(uri "/home/<USER>/kicad-gost/kicad-ru/Diode_GOST.lib")(options "")(descr ""))
   ...
 )
 ```
@@ -185,7 +178,6 @@ import glob, os
 libs = []
 for f in sorted(glob.glob(os.path.expanduser("~/kicad-gost/jarfox/libraries/*.kicad_sym"))):
     libs.append((os.path.splitext(os.path.basename(f))[0], "KiCad", f))
-for f in sorted(glob.glob(os.path.expanduser("~/kicad-gost/kicad-ru/*.lib"))):
     libs.append((os.path.splitext(os.path.basename(f))[0], "Legacy", f))
 lines = ["(sym_lib_table"] + [
     f'  (lib (name "{n}")(type "{t}")(uri "{u}")(options "")(descr ""))' for n, t, u in libs] + [")"]
